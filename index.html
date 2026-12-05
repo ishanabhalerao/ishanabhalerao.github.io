@@ -613,33 +613,9 @@
       scrollbar-width: thin;
     }
 
-    .writing-controls {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-      margin-top: 24px;
-    }
-
-    .writing-controls button {
-      min-height: 40px;
-      padding: 8px 13px;
-      border: 1px solid var(--line);
-      border-radius: 4px;
-      background: transparent;
-      color: var(--white);
-      font: inherit;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .writing-controls button:hover {
-      border-color: var(--blue);
-    }
-
     .article {
       display: flex;
-      flex: 0 0 calc((100% - 18px) / 2);
+      flex: 0 0 46%;
       min-height: 310px;
       flex-direction: column;
       padding: 32px;
@@ -1048,87 +1024,87 @@
         <button class="dialog-close" type="button" data-close-token-lenses aria-label="Close Token Lenses project details">Close ×</button>
       </div>
       <section class="section project-detail" aria-labelledby="token-lenses-heading">
-        <div class="container">
-          <div class="project-detail-heading">
-            <p class="eyebrow">Project 04 · AI FinOps · Working MVP</p>
-            <h2 class="section-title" id="token-lenses-heading">Token Lenses</h2>
-            <p class="section-intro">
-              An early product management MVP for teams that need a clearer view of AI API usage and estimated spend. It imports supported provider usage exports and groups costs by activity when the source data or a customer mapping provides a reliable label.
-            </p>
-            <div class="project-actions">
-              <a class="button button-primary" href="https://tokenlenses.base44.app" target="_blank" rel="noopener noreferrer">
-                Try the MVP ↗
-              </a>
-              <a class="button button-outline" href="#token-lenses-materials">
-                Project materials ↓
-              </a>
-            </div>
+       <div class="container">
+        <div class="project-detail-heading">
+          <p class="eyebrow">Project 04 · AI FinOps · Working MVP</p>
+          <h2 class="section-title" id="token-lenses-heading">Token Lenses</h2>
+          <p class="section-intro">
+            An early product management MVP for teams that need a clearer view of AI API usage and estimated spend. It imports supported provider usage exports and groups costs by activity when the source data or a customer mapping provides a reliable label.
+          </p>
+          <div class="project-actions">
+            <a class="button button-primary" href="https://tokenlenses.base44.app" target="_blank" rel="noopener noreferrer">
+              Try the MVP ↗
+            </a>
+            <a class="button button-outline" href="#token-lenses-materials">
+              Project materials ↓
+            </a>
           </div>
-
-          <div class="project-facts" aria-label="Token Lenses project overview">
-            <div class="project-fact">
-              <span class="project-fact-label">Stage</span>
-              <span class="project-fact-value">Portfolio MVP · early validation</span>
-            </div>
-            <div class="project-fact">
-              <span class="project-fact-label">Initial users</span>
-              <span class="project-fact-value">Founders and finance, FinOps, or engineering leads</span>
-            </div>
-            <div class="project-fact">
-              <span class="project-fact-label">Focus</span>
-              <span class="project-fact-value">AI API usage, estimated cost, and activity visibility</span>
-            </div>
-          </div>
-
-          <h3 class="project-detail-subtitle">What the prototype does</h3>
-          <div class="project-detail-grid">
-            <article class="project-detail-item">
-              <h4>Import supported usage files</h4>
-              <p>Upload the app’s common CSV or supported OpenAI, Claude Console, and Gemini Cloud Billing usage exports. Preview detected fields and validation issues before saving.</p>
-            </article>
-            <article class="project-detail-item">
-              <h4>Review usage and estimated cost</h4>
-              <p>See token totals, provider-reported costs when present, and estimates using current model prices when cost is missing. Estimates are not invoice totals.</p>
-            </article>
-            <article class="project-detail-item">
-              <h4>Group spend by activity when supported</h4>
-              <p>Use a category already in the file or map a project, workspace, or key label. If the data cannot reliably identify an activity, the usage stays Uncategorized.</p>
-            </article>
-          </div>
-
-          <aside class="project-limitations" aria-labelledby="token-lenses-limitations-heading">
-            <h4 id="token-lenses-limitations-heading">What is still being worked through</h4>
-            <ul>
-              <li>Request-level activity attribution requires a reliable request or conversation ID and activity context. Aggregate exports usually cannot reveal whether a request was market research, coding, or another task.</li>
-              <li>Some supported Claude and Gemini exports do not include request counts, so the dashboard shows “Not reported” rather than inferring a count.</li>
-              <li>Provider export formats vary. Parser coverage and the upload flow still need broader real-file validation.</li>
-              <li>The current MVP analyzes uploaded exports; it is not real-time spend monitoring or a budget kill switch.</li>
-            </ul>
-          </aside>
-
-          <h3 class="project-detail-subtitle" id="token-lenses-materials">Project materials</h3>
-          <div class="project-materials">
-            <article class="project-material">
-              <h4>Product requirements document</h4>
-              <p>Product goals, users, core workflows, requirements, and known gaps.</p>
-              <span class="file-name">TokenLenses-MVP-Product Requirements-Document.pdf</span>
-              <a class="card-link" href="TokenLenses-MVP-Product Requirements-Document.pdf" target="_blank" rel="noopener noreferrer">Read the PRD ↗</a>
-            </article>
-            <article class="project-material">
-              <h4>Pitch deck</h4>
-              <p>An investor-style portfolio deck. It is not a fundraising ask or a claim of validated traction.</p>
-              <span class="file-name">TokenLenses-Pitch-Deck.pdf</span>
-              <a class="card-link" href="TokenLenses-Pitch-Deck.pdf" target="_blank" rel="noopener noreferrer">View the deck ↗</a>
-            </article>
-            <article class="project-material">
-              <h4>Project brief</h4>
-              <p>Why the product is being explored, who it may help, what is built, and what remains open.</p>
-              <span class="file-name">TokenLenses-Project Brief.pdf</span>
-              <a class="card-link" href="TokenLenses-Project Brief.pdf" target="_blank" rel="noopener noreferrer">Read the brief ↗</a>
-            </article>
-          </div>
-          <button class="project-back-link" type="button" data-close-token-lenses>← Back to all projects</button>
         </div>
+
+        <div class="project-facts" aria-label="Token Lenses project overview">
+          <div class="project-fact">
+            <span class="project-fact-label">Stage</span>
+            <span class="project-fact-value">Portfolio MVP · early validation</span>
+          </div>
+          <div class="project-fact">
+            <span class="project-fact-label">Initial users</span>
+            <span class="project-fact-value">Founders and finance, FinOps, or engineering leads</span>
+          </div>
+          <div class="project-fact">
+            <span class="project-fact-label">Focus</span>
+            <span class="project-fact-value">AI API usage, estimated cost, and activity visibility</span>
+          </div>
+        </div>
+
+        <h3 class="project-detail-subtitle">What the prototype does</h3>
+        <div class="project-detail-grid">
+          <article class="project-detail-item">
+            <h4>Import supported usage files</h4>
+            <p>Upload the app’s common CSV or supported OpenAI, Claude Console, and Gemini Cloud Billing usage exports. Preview detected fields and validation issues before saving.</p>
+          </article>
+          <article class="project-detail-item">
+            <h4>Review usage and estimated cost</h4>
+            <p>See token totals, provider-reported costs when present, and estimates using current model prices when cost is missing. Estimates are not invoice totals.</p>
+          </article>
+          <article class="project-detail-item">
+            <h4>Group spend by activity when supported</h4>
+            <p>Use a category already in the file or map a project, workspace, or key label. If the data cannot reliably identify an activity, the usage stays Uncategorized.</p>
+          </article>
+        </div>
+
+        <aside class="project-limitations" aria-labelledby="token-lenses-limitations-heading">
+          <h4 id="token-lenses-limitations-heading">What is still being worked through</h4>
+          <ul>
+            <li>Request-level activity attribution requires a reliable request or conversation ID and activity context. Aggregate exports usually cannot reveal whether a request was market research, coding, or another task.</li>
+            <li>Some supported Claude and Gemini exports do not include request counts, so the dashboard shows “Not reported” rather than inferring a count.</li>
+            <li>Provider export formats vary. Parser coverage and the upload flow still need broader real-file validation.</li>
+            <li>The current MVP analyzes uploaded exports; it is not real-time spend monitoring or a budget kill switch.</li>
+          </ul>
+        </aside>
+
+        <h3 class="project-detail-subtitle" id="token-lenses-materials">Project materials</h3>
+        <div class="project-materials">
+          <article class="project-material">
+            <h4>Product requirements document</h4>
+            <p>Product goals, users, core workflows, requirements, and known gaps.</p>
+            <span class="file-name">TokenLenses-MVP-Product Requirements-Document.pdf</span>
+            <a class="card-link" href="TokenLenses-MVP-Product Requirements-Document.pdf" target="_blank" rel="noopener noreferrer">Read the PRD ↗</a>
+          </article>
+          <article class="project-material">
+            <h4>Pitch deck</h4>
+            <p>An investor-style portfolio deck. It is not a fundraising ask or a claim of validated traction.</p>
+            <span class="file-name">TokenLenses-Pitch-Deck.pdf</span>
+            <a class="card-link" href="TokenLenses-Pitch-Deck.pdf" target="_blank" rel="noopener noreferrer">View the deck ↗</a>
+          </article>
+          <article class="project-material">
+            <h4>Project brief</h4>
+            <p>Why the product is being explored, who it may help, what is built, and what remains open.</p>
+            <span class="file-name">TokenLenses-Project Brief.pdf</span>
+            <a class="card-link" href="TokenLenses-Project Brief.pdf" target="_blank" rel="noopener noreferrer">Read the brief ↗</a>
+          </article>
+        </div>
+        <button class="project-back-link" type="button" data-close-token-lenses>← Back to all projects</button>
+       </div>
       </section>
     </dialog>
 
@@ -1139,11 +1115,6 @@
         <p class="section-intro">
           My thoughts on technology economics, financial products, and product strategy.
         </p>
-
-        <div class="writing-controls" aria-label="Monthly write carousel controls">
-          <button type="button" data-writing-direction="-1" aria-label="Scroll to older monthly writes">← Older</button>
-          <button type="button" data-writing-direction="1" aria-label="Scroll to newer monthly writes">Newer →</button>
-        </div>
 
         <div class="writing-grid" id="monthly-writes-carousel" tabindex="0" aria-label="Monthly writes. Scroll horizontally to browse articles.">
           <article class="article">
@@ -1269,18 +1240,6 @@
       if (event.target === tokenLensesDialog) tokenLensesDialog.close();
     });
 
-    const monthlyWritesCarousel = document.getElementById("monthly-writes-carousel");
-    document.querySelectorAll("[data-writing-direction]").forEach((button) => {
-      button.addEventListener("click", () => {
-        const card = monthlyWritesCarousel.querySelector(".article");
-        const gap = Number.parseFloat(getComputedStyle(monthlyWritesCarousel).columnGap) || 18;
-        const direction = Number(button.dataset.writingDirection);
-        monthlyWritesCarousel.scrollBy({
-          left: direction * (card.getBoundingClientRect().width + gap),
-          behavior: "smooth",
-        });
-      });
-    });
   </script>
 </body>
 </html>
