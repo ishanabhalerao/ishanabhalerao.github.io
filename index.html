@@ -377,7 +377,7 @@
       font-weight: 600;
     }
 
-    /* Token Lenses project popup */
+    /* Token Lenses project detail */
 
     .project-dialog {
       width: min(100% - 32px, 1120px);
@@ -601,20 +601,52 @@
     }
 
     .writing-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      display: flex;
       gap: 18px;
       margin-top: 48px;
+      padding: 0 2px 14px;
+      overflow-x: auto;
+      overscroll-behavior-inline: contain;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-color: var(--blue) var(--panel);
+      scrollbar-width: thin;
+    }
+
+    .writing-controls {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 24px;
+    }
+
+    .writing-controls button {
+      min-height: 40px;
+      padding: 8px 13px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: transparent;
+      color: var(--white);
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .writing-controls button:hover {
+      border-color: var(--blue);
     }
 
     .article {
       display: flex;
+      flex: 0 0 calc((100% - 18px) / 2);
       min-height: 310px;
       flex-direction: column;
       padding: 32px;
       border: 1px solid var(--line);
       background: var(--black);
       transition: border-color 180ms ease;
+      scroll-snap-align: start;
     }
 
     .article:hover {
@@ -758,10 +790,17 @@
 
       .credentials-grid,
       .project-grid,
-      .writing-grid,
       .project-detail-grid,
       .project-materials {
         grid-template-columns: 1fr;
+      }
+
+      .writing-grid {
+        gap: 14px;
+      }
+
+      .article {
+        flex-basis: min(86%, 390px);
       }
 
       .project-facts {
@@ -1088,7 +1127,6 @@
               <a class="card-link" href="TokenLenses-Project Brief.pdf" target="_blank" rel="noopener noreferrer">Read the brief ↗</a>
             </article>
           </div>
-
           <button class="project-back-link" type="button" data-close-token-lenses>← Back to all projects</button>
         </div>
       </section>
@@ -1102,7 +1140,12 @@
           My thoughts on technology economics, financial products, and product strategy.
         </p>
 
-        <div class="writing-grid">
+        <div class="writing-controls" aria-label="Monthly write carousel controls">
+          <button type="button" data-writing-direction="-1" aria-label="Scroll to older monthly writes">← Older</button>
+          <button type="button" data-writing-direction="1" aria-label="Scroll to newer monthly writes">Newer →</button>
+        </div>
+
+        <div class="writing-grid" id="monthly-writes-carousel" tabindex="0" aria-label="Monthly writes. Scroll horizontally to browse articles.">
           <article class="article">
             <span class="article-date">October 2026</span>
 
@@ -1147,6 +1190,20 @@
             >
               Read the article ↗
             </a>
+          </article>
+
+          <article class="article">
+            <span class="article-date">December 2026</span>
+
+            <h3>
+              Anthropic's IPO and the $900.9 Billion Question
+            </h3>
+
+            <p>
+              A look at Anthropic's reported compute commitments, what is actually due over time, and the execution questions investors should watch after its IPO.
+            </p>
+
+            <span class="coming-soon">Coming soon</span>
           </article>
         </div>
       </div>
@@ -1210,6 +1267,19 @@
 
     tokenLensesDialog.addEventListener("click", (event) => {
       if (event.target === tokenLensesDialog) tokenLensesDialog.close();
+    });
+
+    const monthlyWritesCarousel = document.getElementById("monthly-writes-carousel");
+    document.querySelectorAll("[data-writing-direction]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const card = monthlyWritesCarousel.querySelector(".article");
+        const gap = Number.parseFloat(getComputedStyle(monthlyWritesCarousel).columnGap) || 18;
+        const direction = Number(button.dataset.writingDirection);
+        monthlyWritesCarousel.scrollBy({
+          left: direction * (card.getBoundingClientRect().width + gap),
+          behavior: "smooth",
+        });
+      });
     });
   </script>
 </body>
